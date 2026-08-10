@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi perfil — Multi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brand.css">
+</head>
+<body>
+  <header class="site-header"><div class="container navbar"><a href="/" class="brand-logo">Multi</a><a href="/pedidos.html">Mis pedidos</a></div></header>
+  <main class="section"><div class="container" style="max-width:520px">
+    <h1>Mi perfil</h1>
+    <p id="profile-msg" class="alert" hidden></p>
+    <form id="profile-form" class="form-card" style="margin:0;max-width:none">
+      <div class="form-field"><label>Nombre</label><input name="nombre" required></div>
+      <div class="form-field"><label>Apellido</label><input name="apellido" required></div>
+      <div class="form-field"><label>Telefono</label><input name="telefono" required pattern="3[0-9]{9}"></div>
+      <div class="form-field"><label>Direccion</label><input name="direccion" required></div>
+      <div class="form-field"><label>Barrio</label><input name="barrio" required></div>
+      <div class="form-field"><label>Ciudad</label><input name="ciudad" value="Medellín"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Guardar</button>
+    </form>
+  </div></main>
+  <script src="/js/api.js"></script><script src="/js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Perfil para MySQL de XAMPP (usuario root sin contraseña por defecto)
+# Uso: mvn spring-boot:run -Dspring-boot.run.profiles=xampp
+spring:
+  datasource:
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi — Camisetas Anime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brand.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/" class="brand-logo" aria-label="Multi inicio">Multi</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/catalogo.html">Catalogo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span id="nav-user" hidden style="font-size:0.85rem;font-weight:600"></span>
+        <button type="button" class="cart-btn" id="cart-trigger" aria-label="Carrito">
+          🛒<span class="cart-count" id="cart-count" hidden>0</span>
+        </button>
+        <a href="/user/dashboard.html" class="btn btn-outline btn-sm" id="nav-user-panel" hidden>Mi cuenta</a>
+        <a href="/login.html" class="btn btn-dark btn-sm" id="nav-login">Login</a>
+        <a href="/admin/dashboard.html" class="btn btn-outline btn-sm" id="nav-admin" hidden>Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Creamos lo que <span>aún no tiene nombre</span></h1>
+        <p>Camisetas anime premium. Diseño limpio, algodón de calidad y estilo que habla por ti.</p>
+        <a href="/catalogo.html" class="btn btn-primary">Ver catalogo</a>
+      </div>
+      <div aria-hidden="true" style="height:200px;background:linear-gradient(135deg,var(--primary-orange),var(--accent-purple));border-radius:20px;opacity:0.9"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Destacados</h2>
+      <p class="section-sub">Piezas seleccionadas de nuestro catalogo.</p>
+      <div class="product-grid" id="product-grid"></div>
+      <p style="margin-top:1.5rem"><a href="/catalogo.html" class="btn btn-outline">Ver todo</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="contacto" style="background:var(--light-cool)">
+    <div class="container">
+      <h2 class="section-title">Contacto</h2>
+      <form id="contact-form" class="form-card" style="margin-left:0">
+        <div class="form-field"><label for="c-name">Nombre</label><input id="c-name" name="name" required></div>
+        <div class="form-field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required></div>
+        <div class="form-field"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="message" rows="4" required></textarea></div>
+        <button type="submit" class="btn btn-primary">Enviar</button>
+        <p id="contact-success" class="alert alert-success" hidden role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><span class="brand-logo">Multi</span><p>Medellín, Colombia</p></div>
+      <div><h3>Tienda</h3><a href="/catalogo.html">Catalogo</a></div>
+      <div><h3>Contacto</h3><p>hello@multi.store</p></div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Carrito">
+    <div class="cart-header"><h2 style="margin:0">Carrito</h2><button type="button" id="cart-close" aria-label="Cerrar">×</button></div>
+    <div class="cart-body"><p id="cart-empty">Tu carrito esta vacio.</p><div id="cart-list"></div></div>
+    <div class="cart-footer">
+      <p><strong>Total:</strong> <span id="cart-total">$0</span></p>
+      <button type="button" class="btn btn-primary" id="checkout-link" style="width:100%;margin-top:0.5rem">Checkout</button>
+    </div>
+  </aside>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

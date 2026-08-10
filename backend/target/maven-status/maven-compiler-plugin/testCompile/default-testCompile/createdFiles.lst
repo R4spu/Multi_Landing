@@ -1,0 +1,4 @@
+com\multi\ecommerce\service\ProductoServiceTest.class
+com\multi\ecommerce\util\LoginAttemptServiceTest.class
+com\multi\ecommerce\mapper\EntityMapperTest.class
+com\multi\ecommerce\security\JwtTokenProviderTest.class

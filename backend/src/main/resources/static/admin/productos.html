@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Productos — Multi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brand.css">
+</head>
+<body data-admin="products">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="/admin/dashboard.html">Dashboard</a>
+      <a href="/admin/productos.html" class="active">Productos</a>
+      <a href="/admin/pedidos.html">Pedidos</a>
+      <a href="/admin/clientes.html">Clientes</a>
+    </aside>
+    <div class="admin-content">
+      <h1>Gestion de productos</h1>
+      <form id="product-form" class="form-card" style="max-width:none;margin:0 0 2rem">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.75rem">
+          <div class="form-field"><label>Nombre</label><input name="nombre" required></div>
+          <div class="form-field"><label>Talla</label><input name="talla" required></div>
+          <div class="form-field"><label>Color</label><input name="color" required></div>
+          <div class="form-field"><label>Precio</label><input name="precio" type="number" min="1" required></div>
+          <div class="form-field"><label>Stock</label><input name="stock" type="number" min="0" required></div>
+        </div>
+        <div class="form-field"><label>Descripcion</label><textarea name="descripcion" rows="2"></textarea></div>
+        <div class="form-field"><label>URL imagen (placeholder)</label><input name="imagenUrl" placeholder="https://placehold.co/..."></div>
+        <button type="submit" class="btn btn-primary">Crear producto</button>
+      </form>
+      <table class="data-table" id="admin-products"><thead><tr><th>ID</th><th>Nombre</th><th>Talla</th><th>Stock</th><th>Precio</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <script src="/js/api.js"></script><script src="/js/admin.js"></script>
+</body>
+</html>

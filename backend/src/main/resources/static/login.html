@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Multi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brand.css">
+</head>
+<body>
+  <header class="site-header"><div class="container navbar"><a href="/" class="brand-logo">Multi</a></div></header>
+  <main class="form-card">
+    <h1 style="margin-top:0">Iniciar sesion</h1>
+    <div id="login-error" class="alert alert-error" hidden role="alert"></div>
+    <form id="login-form">
+      <div class="form-field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      <div class="form-field"><label for="password">Contrasena</label><input id="password" name="password" type="password" required autocomplete="current-password"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Entrar</button>
+    </form>
+    <p style="text-align:center;margin-top:1rem;font-size:0.9rem">¿No tienes cuenta? <a href="/register.html">Registrate</a></p>
+  </main>
+  <script src="/js/api.js"></script><script src="/js/login.js"></script>
+</body>
+</html>

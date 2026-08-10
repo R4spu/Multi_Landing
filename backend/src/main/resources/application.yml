@@ -1,0 +1,42 @@
+# Configuración principal — Multi eCommerce
+# Puerto del API + front estático servido por Spring Boot
+server:
+  port: 8080
+
+spring:
+  application:
+    name: multi-ecommerce
+  datasource:
+    # Conexión a MySQL/MariaDB de XAMPP (puerto 3306).
+    # XAMPP por defecto: usuario root y contraseña vacía.
+    # Si tu MySQL tiene otra clave, define DB_PASSWORD o edita password abajo.
+    url: jdbc:mysql://localhost:3306/multi_ecommerce?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      # validate: exige que schema.sql ya esté aplicado (no altera tablas)
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+# JWT y límites de seguridad de login
+multi:
+  jwt:
+    secret: ${JWT_SECRET:MultiEcommerceSecretKeyForJWT2026MustBeAtLeast256BitsLong!!}
+    expiration-ms: 86400000
+  security:
+    max-login-attempts: 5
+    lock-duration-minutes: 15
+
+logging:
+  level:
+    root: INFO
+    com.multi.ecommerce: INFO

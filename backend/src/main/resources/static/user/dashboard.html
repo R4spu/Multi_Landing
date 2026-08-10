@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi cuenta — Multi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brand.css">
+</head>
+<body data-user="dashboard">
+  <div class="user-layout">
+    <aside class="user-sidebar">
+      <a href="/" class="brand-logo" style="color:#fff;margin-bottom:1rem">Multi</a>
+      <a href="/user/dashboard.html" class="active">Inicio</a>
+      <a href="/catalogo.html">Catalogo</a>
+      <a href="/perfil.html">Mi perfil</a>
+      <a href="/pedidos.html">Mis pedidos</a>
+      <a href="#" id="user-logout">Cerrar sesion</a>
+    </aside>
+    <div class="user-content">
+      <h1>Bienvenido, <span id="user-welcome-name">—</span></h1>
+      <p class="section-sub">Gestiona tus compras y datos desde tu panel de usuario.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h4>Pedidos</h4>
+          <p id="user-stat-orders">—</p>
+        </div>
+        <div class="stat-card">
+          <h4>Total gastado</h4>
+          <p id="user-stat-spent">—</p>
+        </div>
+        <div class="stat-card">
+          <h4>Email</h4>
+          <p id="user-stat-email" style="font-size:0.95rem">—</p>
+        </div>
+      </div>
+
+      <div class="user-quick-links">
+        <a href="/catalogo.html" class="btn btn-primary">Ir al catalogo</a>
+        <a href="/checkout.html" class="btn btn-outline">Ir al checkout</a>
+      </div>
+
+      <h2 style="margin-top:2rem">Ultimos pedidos</h2>
+      <div id="user-recent-orders"></div>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/user.js"></script>
+</body>
+</html>

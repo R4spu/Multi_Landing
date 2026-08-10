@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Multi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brand.css">
+</head>
+<body data-admin="dashboard">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="/" class="brand-logo" style="color:#fff;margin-bottom:1rem">Multi</a>
+      <a href="/admin/dashboard.html" class="active">Dashboard</a>
+      <a href="/admin/productos.html">Productos</a>
+      <a href="/admin/pedidos.html">Pedidos</a>
+      <a href="/admin/clientes.html">Clientes</a>
+    </aside>
+    <div class="admin-content">
+      <h1>Dashboard</h1>
+      <div class="stats-grid">
+        <div class="stat-card"><h4>Productos</h4><p id="stat-products">—</p></div>
+        <div class="stat-card"><h4>Clientes</h4><p id="stat-clients">—</p></div>
+        <div class="stat-card"><h4>Pedidos</h4><p id="stat-orders">—</p></div>
+        <div class="stat-card"><h4>Pendientes</h4><p id="stat-pending">—</p></div>
+        <div class="stat-card"><h4>Ingresos</h4><p id="stat-revenue">—</p></div>
+      </div>
+    </div>
+  </div>
+  <script src="/js/api.js"></script><script src="/js/admin.js"></script>
+</body>
+</html>

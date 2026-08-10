@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Pedidos — Multi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brand.css">
+</head>
+<body data-admin="orders">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="/admin/dashboard.html">Dashboard</a>
+      <a href="/admin/productos.html">Productos</a>
+      <a href="/admin/pedidos.html" class="active">Pedidos</a>
+      <a href="/admin/clientes.html">Clientes</a>
+    </aside>
+    <div class="admin-content">
+      <h1>Pedidos</h1>
+      <table class="data-table" id="admin-orders"><thead><tr><th>ID</th><th>Total</th><th>Estado</th><th>Cambiar</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <script src="/js/api.js"></script><script src="/js/admin.js"></script>
+</body>
+</html>
