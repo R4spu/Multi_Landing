@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+/** Expone los flujos públicos de registro, autenticación y recuperación de acceso. */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {

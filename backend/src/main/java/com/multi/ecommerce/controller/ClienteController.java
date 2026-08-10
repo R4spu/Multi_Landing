@@ -10,6 +10,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+/** Permite consultar y actualizar exclusivamente el perfil asociado al JWT actual. */
 @RestController
 @RequestMapping("/api/clientes")
 public class ClienteController {
@@ -32,6 +33,7 @@ public class ClienteController {
     }
 
     private Integer requireClienteId(UsuarioPrincipal principal) {
+        // Impide acceder a perfiles ajenos aunque se intente manipular la solicitud.
         if (principal == null || principal.getUsuario().getCliente() == null) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Acceso solo para clientes");
         }

@@ -6,6 +6,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+/** Adapta el usuario persistido al contrato que Spring Security usa para autenticar. */
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 

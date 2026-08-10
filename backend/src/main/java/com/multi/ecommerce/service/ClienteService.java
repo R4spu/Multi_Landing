@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+/** Centraliza la consulta y edición de los datos de contacto y entrega del cliente. */
 @Service
 public class ClienteService {
 

@@ -66,6 +66,7 @@ async function renderCartSidebar() {
 
   if (totalEl) totalEl.textContent = formatCOP(cart.total);
 
+  // Los controles modifican el servidor y vuelven a renderizar para conservar una única fuente de verdad.
   list.querySelectorAll(".cart-item").forEach((row) => {
     const id = row.dataset.id;
     row.querySelectorAll("button").forEach((btn) => {

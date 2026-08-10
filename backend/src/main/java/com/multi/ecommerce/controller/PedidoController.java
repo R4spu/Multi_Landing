@@ -12,6 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
+/** Coordina el checkout y la consulta de pedidos del cliente autenticado. */
 @RestController
 @RequestMapping("/api/pedidos")
 public class PedidoController {
@@ -34,6 +35,7 @@ public class PedidoController {
     }
 
     private Integer requireClienteId(UsuarioPrincipal principal) {
+        // El pedido siempre se asigna al cliente contenido en el JWT.
         if (principal == null || principal.getUsuario().getCliente() == null) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Acceso solo para clientes");
         }

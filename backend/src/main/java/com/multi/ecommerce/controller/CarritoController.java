@@ -10,6 +10,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+/** Gestiona el carrito del cliente autenticado; un administrador no tiene carrito propio. */
 @RestController
 @RequestMapping("/api/carrito")
 public class CarritoController {
@@ -45,6 +46,7 @@ public class CarritoController {
     }
 
     private Integer requireClienteId(UsuarioPrincipal principal) {
+        // El id se obtiene del contexto autenticado, nunca de parámetros controlados por el cliente.
         if (principal == null || principal.getUsuario().getCliente() == null) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Solo clientes pueden usar el carrito");
         }

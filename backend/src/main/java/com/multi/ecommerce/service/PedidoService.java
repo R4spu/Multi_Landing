@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
+/** Convierte un carrito en pedido de forma transaccional y descuenta el inventario. */
 @Service
 public class PedidoService {
 
@@ -60,6 +61,7 @@ public class PedidoService {
         pedido.setEstadoPedido(EstadoPedido.Pendiente);
 
         BigDecimal total = BigDecimal.ZERO;
+        // Se consulta cada producto nuevamente para validar el stock vigente al confirmar la compra.
         for (CarritoItem item : carrito.getItems()) {
             Producto producto = productoRepository.findById(item.getProducto().getIdProducto())
                     .orElseThrow(() -> new BusinessException("Producto no disponible"));
@@ -79,6 +81,7 @@ public class PedidoService {
         }
         pedido.setTotal(total);
         Pedido guardado = pedidoRepository.save(pedido);
+        // El carrito solo se limpia después de persistir correctamente el pedido.
         carritoService.vaciarCarrito(carrito);
         log.info("Pedido creado #{} para cliente {}", guardado.getIdPedido(), idCliente);
         return mapper.toPedidoResponse(guardado);

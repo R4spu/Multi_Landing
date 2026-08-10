@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Convierte entidades persistidas en contratos de API para no exponer el modelo JPA directamente. */
 @Component
 public class EntityMapper {
 
@@ -52,6 +53,7 @@ public class EntityMapper {
         r.setIdCarrito(carrito.getIdCarrito());
         List<CarritoResponse.CarritoItemResponse> items = new ArrayList<>();
         BigDecimal subtotal = BigDecimal.ZERO;
+        // El total se recalcula desde precio y cantidad; nunca se confía en un total enviado por el navegador.
         for (CarritoItem item : carrito.getItems()) {
             CarritoResponse.CarritoItemResponse ir = new CarritoResponse.CarritoItemResponse();
             Producto prod = item.getProducto();

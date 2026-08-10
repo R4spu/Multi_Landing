@@ -1,3 +1,4 @@
+// Precarga carrito y perfil para que el checkout se complete con información ya registrada.
 document.addEventListener("DOMContentLoaded", async () => {
   if (!requireAuth()) return;
 
@@ -25,6 +26,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const err = document.getElementById("checkout-error");
     const ok = document.getElementById("checkout-success");
     try {
+      // El backend recalcula total y stock: el front solo envía los datos de entrega y pago.
       await apiFetch("/api/pedidos/checkout", {
         method: "POST",
         body: JSON.stringify({

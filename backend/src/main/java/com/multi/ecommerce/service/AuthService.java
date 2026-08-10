@@ -19,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+/** Implementa los ciclos de vida de la cuenta y delega la autenticación a Spring Security. */
 @Service
 public class AuthService {
 
@@ -61,6 +62,7 @@ public class AuthService {
         Rol rolUser = rolRepository.findByNombre("ROLE_USER")
                 .orElseThrow(() -> new BusinessException("Rol ROLE_USER no configurado"));
 
+        // Usuario y cliente se crean juntos: el segundo concentra los datos de compra y envío.
         Cliente cliente = new Cliente();
         cliente.setNombre(req.getNombre());
         cliente.setApellido(req.getApellido());
@@ -119,6 +121,7 @@ public class AuthService {
 
     @Transactional
     public void solicitarRecuperacion(PasswordRecoveryRequest req) {
+        // No revela si el correo existe para evitar la enumeración de cuentas.
         usuarioRepository.findByEmail(req.getEmail()).ifPresent(usuario -> {
             PasswordResetToken token = new PasswordResetToken();
             token.setUsuario(usuario);

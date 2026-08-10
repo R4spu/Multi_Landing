@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 
+/** Reúne las métricas de lectura que alimentan el dashboard administrativo. */
 @Service
 public class AdminService {
 
@@ -28,6 +29,7 @@ public class AdminService {
     }
 
     public DashboardResponse obtenerMetricas() {
+        // Los ingresos reflejan pedidos registrados, independientemente de su estado actual.
         DashboardResponse d = new DashboardResponse();
         d.setTotalProductos(productoRepository.count());
         d.setTotalClientes(clienteRepository.count());

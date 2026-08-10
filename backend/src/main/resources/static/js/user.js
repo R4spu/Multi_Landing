@@ -1,3 +1,4 @@
+// El panel de cliente no es accesible desde una sesión administrativa.
 function requireUser() {
   if (!getToken() || isAdmin()) {
     window.location.href = isAdmin() ? "/admin/dashboard.html" : "/login.html";
@@ -22,6 +23,7 @@ async function loadUserDashboard() {
   try {
     const orders = await apiFetch("/api/pedidos/mis-pedidos");
     const totalOrders = orders.length;
+    // La cifra se deriva de los pedidos persistidos, no de un valor almacenado en el navegador.
     const totalSpent = orders.reduce((sum, order) => sum + (Number(order.total) || 0), 0);
 
     if (ordersEl) ordersEl.textContent = String(totalOrders);

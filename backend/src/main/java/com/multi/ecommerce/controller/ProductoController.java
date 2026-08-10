@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/** Ofrece lectura pública del catálogo y restringe sus cambios a administradores. */
 @RestController
 @RequestMapping("/api/productos")
 public class ProductoController {

@@ -1,3 +1,4 @@
+// Protege las vistas administrativas en el navegador; la API aplica la autorización definitiva.
 function requireAdmin() {
   if (!getToken() || !isAdmin()) {
     window.location.href = "/login.html";
@@ -58,6 +59,7 @@ async function loadAdminOrders() {
         </select>
       </td>
     </tr>`).join("");
+  // Fija el estado actual antes de activar los cambios para no sobrescribirlo al renderizar.
   tbody.querySelectorAll("select").forEach((sel) => {
     sel.value = orders.find((o) => String(o.idPedido) === sel.dataset.order)?.estadoPedido || "Pendiente";
     sel.addEventListener("change", async () => {

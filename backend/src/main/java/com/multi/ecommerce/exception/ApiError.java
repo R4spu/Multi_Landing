@@ -3,6 +3,7 @@ package com.multi.ecommerce.exception;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/** Contrato serializable de errores HTTP, incluidas las validaciones por campo cuando aplican. */
 public class ApiError {
 
     private LocalDateTime timestamp = LocalDateTime.now();

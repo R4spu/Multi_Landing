@@ -14,6 +14,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+/** Resuelve el Bearer token de cada solicitud y carga su identidad en el contexto de seguridad. */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -30,6 +31,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String header = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (header != null && header.startsWith("Bearer ")) {
+            // No reemplaza una autenticación que un filtro anterior ya haya establecido.
             String token = header.substring(7);
             if (jwtTokenProvider.validarToken(token) && SecurityContextHolder.getContext().getAuthentication() == null) {
                 String email = jwtTokenProvider.obtenerEmail(token);

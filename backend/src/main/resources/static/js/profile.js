@@ -1,3 +1,4 @@
+// Reúne la edición de perfil y el historial para evitar peticiones duplicadas entre las vistas de cuenta.
 document.addEventListener("DOMContentLoaded", async () => {
   if (!requireAuth()) return;
   const form = document.getElementById("profile-form");

@@ -17,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/** Traduce excepciones internas a una respuesta de error uniforme para toda la API. */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

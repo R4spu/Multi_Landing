@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.util.Date;
 
+/** Crea y verifica JWT firmados; el token contiene identidad y rol, no datos sensibles. */
 @Component
 public class JwtTokenProvider {
 
@@ -21,6 +22,7 @@ public class JwtTokenProvider {
             @Value("${multi.jwt.secret}") String secret,
             @Value("${multi.jwt.expiration-ms}") long expirationMs) {
         byte[] bytes = secret.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        // HS256 exige al menos 256 bits; esta normalización evita fallos de arranque con claves cortas.
         if (bytes.length < 32) {
             bytes = java.util.Arrays.copyOf(bytes, 32);
         }

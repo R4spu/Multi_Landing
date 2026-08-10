@@ -1,3 +1,4 @@
+// Reutilizado por inicio y catálogo; limita resultados solo cuando la página lo solicita.
 async function renderProducts(containerId, limit) {
   const grid = document.getElementById(containerId);
   if (!grid) return;
@@ -30,6 +31,7 @@ async function renderProducts(containerId, limit) {
 function initContactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
+  // El formulario es informativo por ahora: no existe un endpoint de contacto asociado.
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const ok = document.getElementById("contact-success");

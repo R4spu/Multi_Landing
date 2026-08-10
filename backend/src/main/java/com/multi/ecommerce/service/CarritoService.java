@@ -12,6 +12,7 @@ import com.multi.ecommerce.repository.ClienteRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Mantiene el carrito persistido y valida existencias antes de modificar sus cantidades. */
 @Service
 public class CarritoService {
 
@@ -67,6 +68,7 @@ public class CarritoService {
                 .findFirst()
                 .orElseThrow(() -> new ResourceNotFoundException("Item no encontrado en el carrito"));
         if (cantidad <= 0) {
+            // Una cantidad nula o negativa equivale a retirar el ítem del carrito.
             carrito.getItems().remove(item);
             itemRepository.delete(item);
         } else {
@@ -88,6 +90,7 @@ public class CarritoService {
     }
 
     private CarritoCompra obtenerOCrearCarrito(Integer idCliente) {
+        // También tolera cuentas antiguas que pudieran no tener carrito inicializado.
         return carritoRepository.findByClienteIdWithItems(idCliente).orElseGet(() -> {
             Cliente cliente = clienteRepository.findById(idCliente)
                     .orElseThrow(() -> new ResourceNotFoundException("Cliente no encontrado"));
